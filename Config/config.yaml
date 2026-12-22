@@ -18,9 +18,9 @@ paths:
 
 
   #the file for training with labels that involvs ONLY the discharge cycles labeled with ground truth
-  classification_anomaly_label_only_truth: "./Data/Training/classification_anomaly_label_only_truth.csv"
+  classification_anomaly_label_only_truth: "./Data/Training/from_15october_to5november/classification_anomaly_label_only_truth.csv"
   #the file for training with labels that involvs all the cycles labeled with ground truth
-  classification_anomaly_label_partially_truth: "./Data/Training/classification_anomaly_label_partially_truth.csv"
+  classification_anomaly_label_partially_truth: "./Data/Training/from_15october_to5november/classification_anomaly_label_partially_truth.csv"
 
   #input dataset for training pipeline
   final_dataset: "./Data/Training/classification_anomaly_label_only_truth.csv"

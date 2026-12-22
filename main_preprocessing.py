@@ -10,7 +10,7 @@ def main():
     #Fai partire il cronometro
     start = time.perf_counter()
 
-    #df_cleaned=run_cleaning_file()
+    df_cleaned=run_cleaning_file()
     df_cycles_aggregated=run_aggregate_cycles()
 
     end=time.perf_counter()
