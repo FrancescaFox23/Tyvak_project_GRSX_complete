@@ -1,0 +1,147 @@
+paths:
+
+  training_input_file: "./Data/Original/gray_du1_tol15s.csv"
+  inference_input_file: "./input_inference_from5to18_november.csv"
+  training_cleaned_file: "./Data/Aligned/gray_du1_tol15s_cleaned.csv"
+  inference_cleaned_file: "./inference_cleaned.csv"
+  anomaly_results: "./Data/Analysis/cycle_anomaly_results.csv"
+  training_aggregated_cycles: "./Data/Aligned/cycles_aggregated.csv"
+  inference_aggregated_cycles: "./inference_aggregated_cycles.csv"
+  ground_truth_broken: "./Data/Original/timestamp_broken.csv"
+  predictions_file: "./Results/inference_from5to18_november.csv"
+
+  
+
+  regression_anomaly_label_only_truth: "./Data/Training/regression_anomaly_label_only_truth.csv"
+  regression_anomaly_label_partially_truth: "./Data/Training/regression_anomaly_label_partially_truth.csv"
+
+  regression_percentage_anomaly_label_only_truth: "./Data/Training/regression_percentage_anomaly_label_only_truth.csv"
+  regression_percentage_anomaly_label_partially_truth: "./Data/Training/regression_percentage_anomaly_label_partially_truth.csv"
+
+  classification_binary_anomaly_label_only_truth: "./Data/Training/classification_binary_anomaly_label_only_truth.csv"
+  classification_binary_anomaly_label_partially_truth: "./Data/Training/classification_binary_anomaly_label_partially_truth.csv"
+
+  classification_anomaly_label_only_truth: "./Data/Training/classification_anomaly_label_only_truth.csv"
+  classification_anomaly_label_partially_truth: "./Data/Training/classification_anomaly_label_partially_truth.csv"
+
+  model_savings: "./Models/Classification/Best_savings"
+
+  
+
+
+  final_dataset: "./Data/Training/up_to_5_november/classification_anomaly_label_only_truth.csv"
+
+
+
+  plots_dir: "./Classification/Plots"
+
+  pca_dir: "./Plots/PCA/discharge/with_DBSCAN"
+  
+  plots_regression: "./Regressione/Plots/Regression/Only_truth/0_05_test_size"
+
+  plots_TLSM: "./Regressione/Plots/TLSM/Only_truth"
+
+
+plots:
+  correlation_dir_without_target: "./Classification/Plots/Correlation/without_target"
+  correlation_dir_with_target: "./Classification/Plots/Correlation/with_target"
+  
+  regression_percentage: "./Regression_percentage/Plots/Regression/Only_truth/0_05_test_size"
+  classification_binary: "./Classificazione_binary/Plots/classification/Only_truth/0_05_test_size"
+  classification: "./Classification/Plots/classification/Only_truth/up_to_5_november/0_2_test_size"
+
+
+
+
+
+dataset:
+
+  timestamp_column: "timestamp"
+
+  state_column: "executive_tlm_current_state_id"
+
+
+
+cleaning:
+
+  launch_day_to_remove: "2026-09-01"
+
+  max_interpolation_gap: "5min"
+
+
+
+sentinels:
+
+  cpu_temp: 255
+  gpu_temp: 255
+  cpu_usage: 255
+  gnc: 255
+  snapshots: 65535
+  adc_temp: 1.7976931348623157e+308
+  current: 32767
+  cpu_mem_available: 1.84467440737095E+35
+
+max_mem_available: 6157611008
+
+
+
+cycle_detection:
+
+  discharge_state: 20
+
+
+
+anomaly_detection:
+
+  contamination: 0.1
+
+  voting_threshold: 2
+
+  lof:
+
+    n_neighbors: 10
+
+  dbscan:
+
+    eps: 8.0
+
+    min_samples: 4
+
+  isolation_forest:
+
+    n_estimators: 300
+
+    random_state: 42
+
+
+dbscan_cluster:
+  epsilon: 2
+  min_samples: 5
+
+
+
+training:
+
+  target_column: "target"
+
+  random_seed: 42
+
+  validation_split: 0.2
+
+  window_size: 64
+
+  batch_size: 64
+
+  hidden_size: 64
+
+  fc_size: 32
+
+  dropout: 0.2
+
+  epochs: 5
+
+inference:
+
+  model_path: "./Models/Classification/Best_savings/best_model.pkl"
+
+  preprocessor_path: "./Models/Classification/Best_savings/preprocessor.pkl"

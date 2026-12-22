@@ -1,0 +1,75 @@
+paths:
+  #Original file where each row represents a timestamp
+  training_input_file: "./Data/Original/gray_du1_tol15s.csv"
+  #files with original ataset cleaned (all sentinel values + Nan replaced with reasoned rules)
+  training_cleaned_file: "./Data/Cleaned/gray_du1_tol15s_cleaned.csv"
+  #files where each row represents a discharge cycle of the original dataset with its aggregated features
+  training_aggregated_cycles: "./Data/Cleaned/cycles_aggregated.csv"
+
+  inference_input_file: "./input_inference_from5to18_november.csv"
+  inference_cleaned_file: "./inference_cleaned.csv"
+  inference_aggregated_cycles: "./inference_aggregated_cycles.csv"
+
+  #Original ground truth file with cycles labeled at hand
+  ground_truth_broken: "./Data/Original/timestamp_broken.csv"
+
+  #final predictions files, a row for each discharge cycle
+  predictions_file: "./Results/inference_from5to18_november.csv"
+
+
+  #the file for training with labels that involvs ONLY the discharge cycles labeled with ground truth
+  classification_anomaly_label_only_truth: "./Data/Training/classification_anomaly_label_only_truth.csv"
+  #the file for training with labels that involvs all the cycles labeled with ground truth
+  classification_anomaly_label_partially_truth: "./Data/Training/classification_anomaly_label_partially_truth.csv"
+
+  #input dataset for training pipeline
+  final_dataset: "./Data/Training/classification_anomaly_label_only_truth.csv"
+
+  #directory where best parameters, preprocessing of the model are saved
+  model_savings: "./Models/Best_savings"
+
+  plots_dir: "./Plots"
+
+
+
+plots:
+  correlation_dir_without_target: "./Plots/Correlation/without_target"
+  correlation_dir_with_target: "./Plots/Correlation/with_target"
+
+  #training plots for each test size
+  classification: "./Plots/Classification/Only_truth/0_2_test_size"
+
+
+cleaning:
+  #first day if it exist in the fie is deleted
+  launch_day_to_remove: "2026-09-01"
+  max_interpolation_gap: "5min"
+
+sentinels:
+  cpu_temp: 255
+  gpu_temp: 255
+  cpu_usage: 255
+  gnc: 255
+  snapshots: 65535
+  adc_temp: 1.7976931348623157e+308
+  current: 32767
+  cpu_mem_available: 1.84467440737095E+35
+
+#number that substitutes Nan  for mem available feature
+max_mem_available: 6157611008
+
+cycle_detection:
+  discharge_state: 20
+
+
+training:
+
+  target_column: "target"
+  random_seed: 42
+  validation_split: 0.2
+
+
+inference:
+
+  model_path: "./Models/Best_savings/best_model.pkl"
+  preprocessor_path: "./Models/Best_savings/preprocessor.pkl"
