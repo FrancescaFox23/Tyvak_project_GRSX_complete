@@ -14,7 +14,7 @@ def run():
     from math import ceil
 
     config = load_config()
-    INPUT_FILE=config["paths"]["aggregated_cycles"]
+    INPUT_FILE=config["paths"]["training_aggregated_cycles"]
     TRAINING_FILE=config["paths"]["classification_anomaly_label_only_truth"]
     PLOT_DIR_WITHOUT_TARGET=Path(config["plots"]["correlation_dir_without_target"])
     PLOT_DIR_WITHOUT_TARGET.mkdir(parents=True, exist_ok=True)

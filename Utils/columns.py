@@ -49,6 +49,7 @@ FEATURE_TO_AGGREGATE=[
 ]
 
 #REDUNDANT COLUMNS cause only display_ssc_tlm_1_pixel_cpu_temp_missing and cpu_temp and adc_15 is enough, display_ssc_tlm_1_pixel_mem_available_missing is always constant
+#IMPORTANT if some variables name is changed rembember also to change the name of redundant columns
 REDUNDANT_COLUMNS=[
     "display_ssc_tlm_1_pixel_gpu_temp_missing",#has same information of  cpu_temp_missing
     "display_ssc_tlm_1_current_4v_missing",#has same information of cpu_usage_missing

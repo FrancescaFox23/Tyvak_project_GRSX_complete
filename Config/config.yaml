@@ -23,7 +23,7 @@ paths:
   classification_anomaly_label_partially_truth: "./Data/Training/from_15october_to5november/classification_anomaly_label_partially_truth.csv"
 
   #input dataset for training pipeline
-  final_dataset: "./Data/Training/classification_anomaly_label_only_truth.csv"
+  final_dataset: "./Data/Training/from_15october_to5november/classification_anomaly_label_only_truth.csv"
 
   #directory where best parameters, preprocessing of the model are saved
   model_savings: "./Models/Best_savings"
@@ -33,11 +33,11 @@ paths:
 
 
 plots:
-  correlation_dir_without_target: "./Plots/Correlation/without_target"
-  correlation_dir_with_target: "./Plots/Correlation/with_target"
+  correlation_dir_without_target: "./Plots/Correlation/from_15october_to5november/without_target"
+  correlation_dir_with_target: "./Plots/Correlation/from_15october_to5november/with_target"
 
   #training plots for each test size
-  classification: "./Plots/Classification/Only_truth/0_2_test_size"
+  classification: "./Plots/Training/Only_truth/0_2_test_size"
 
 
 cleaning:

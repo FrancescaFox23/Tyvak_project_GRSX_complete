@@ -1,3 +1,4 @@
+#file input throught .yaml in Config or passed as parameters
 from Utils.config_loader import load_config
 from pathlib import Path
 import time
@@ -142,3 +143,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+"""
+MIGLIORE MODELLO:
+    TARGET                  MODEL    TEST SIZE    train_accuracy   test_accuracy   train_f1     cv_f1      cv_std     test_f1     f1_gap      best parameters
+    Classification 0,1,2 ->  SVM         0.2           0.875          0.826923     0.843722    0.736255    0.052676   0.742801    0.100921    {'C': 1, 'gamma': 0.01}
+"""
