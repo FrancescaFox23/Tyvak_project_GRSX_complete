@@ -38,6 +38,7 @@ def run():
     CATEGORICAL_COL=columns.CATEGORICAL_COL
     REDUNDANT_COL=columns.REDUNDANT_AGGREGATION
     TEST_SIZE=config["training"]["validation_split"]
+    RANDOM_SEED=config["training"]["random_seed"]
     PLOT_DIR=config["plots"]["classification"]
     Path(PLOT_DIR).mkdir(
                 parents=True,
@@ -175,11 +176,7 @@ def run():
         
         param_grids = {
             "RandomForest": {
-                "model": RandomForestClassifier(
-                        random_state=42,
-                        n_jobs=-1,
-                        class_weight="balanced"
-                    ),
+                "model": RandomForestClassifier(random_state=RANDOM_SEED,n_jobs=-1,class_weight="balanced"),
                     "params": {
                         "n_estimators": [100, 300, 500],
                         "max_depth": [5, 10, 20, None],
@@ -189,12 +186,7 @@ def run():
             },
 
             "XGBoost": {
-                "model": XGBClassifier(
-                        objective="multi:softmax",
-                        num_class=3,
-                        random_state=42,
-                        eval_metric="mlogloss"
-                    ),
+                "model": XGBClassifier(objective="multi:softmax",num_class=3,random_state=RANDOM_SEED,eval_metric="mlogloss"),
                     "params": {
                         "n_estimators": [100, 300],
                         "max_depth": [3, 5, 7],
@@ -205,7 +197,7 @@ def run():
             },
 
             "SVM": {
-                "model": SVC(class_weight="balanced",probability=True,random_state=42),
+                "model": SVC(class_weight="balanced",probability=True,random_state=RANDOM_SEED),
                     "params": {
                         "C": [0.1, 1, 10],
                         "gamma": ["scale", 0.1, 0.01]
@@ -213,7 +205,7 @@ def run():
             }
         }
 
-        cv = StratifiedKFold(n_splits=5,shuffle=True,random_state=42)
+        cv = StratifiedKFold(n_splits=5,shuffle=True,random_state=RANDOM_SEED)
         results_cv = {}
         optimized_models = {}
 
@@ -401,7 +393,7 @@ def run():
 
     else:
 
-        result = permutation_importance(best_model,X_test,y_test,n_repeats=20,random_state=42,scoring="f1_macro")
+        result = permutation_importance(best_model,X_test,y_test,n_repeats=20,random_state=RANDOM_SEED,scoring="f1_macro")
 
         importance_df = pd.DataFrame({
             "feature": feature_names_transformed,
