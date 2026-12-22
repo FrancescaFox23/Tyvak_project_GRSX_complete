@@ -51,7 +51,7 @@ Richiede Python 3.10.
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install numpy pandas scipy scikit-learn==1.7.2 xgboost matplotlib seaborn pyyaml joblib
+pip install -r requirements.txt
 ```
 
 I file `.pkl` inclusi sono stati salvati con scikit-learn 1.7.2: usa la stessa versione per caricarli.
@@ -156,3 +156,7 @@ L'F1 è la media macro. La SVM ha il miglior risultato sul test e il minor divar
 ## Configurazione
 
 In `Config/config.yaml` si modificano percorsi, valori sentinella, gap massimo di interpolazione, giorno di lancio da escludere, stato di scarica, quota di test (`validation_split`), seed e percorsi del modello per l'inferenza. Le griglie degli iperparametri sono invece definiti in `classification_pipeline.py`.
+
+
+## OLD FILES
+Nella cartella Old_files c'è tutto il progetto completo che ha portato alla scelta del target e del modello adatto.
