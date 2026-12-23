@@ -8,8 +8,10 @@ import numpy as np
 import pandas as pd
 from Utils import columns
 import joblib
+import argparse
 REDUNDANT_COL=columns.REDUNDANT_AGGREGATION
 CATEGORICAL_COL=columns.CATEGORICAL_COL
+
 
 def main():
     config = load_config()
@@ -18,7 +20,11 @@ def main():
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     PREPROCESSOR_SAVED=config["inference"]["preprocessor_path"]
     MODEL_SAVED=config["inference"]["model_path"]
-    df_cleaned=run_cleaning_file(flag=1)
+    parser = argparse.ArgumentParser(description="Inference pipeline")
+    parser.add_argument("--input_file",type=str,default=None,help="Path del file di input da preprocessare")
+    args = parser.parse_args()
+    
+    df_cleaned=run_cleaning_file(flag=1,input_file=args.input_file)
     df_cycles_aggregated=run_aggregate_cycles(flag=1)
     df_cycles_aggregated=df_cycles_aggregated.dropna()
     cycle_ids=df_cycles_aggregated["cycle_id"].copy()
@@ -45,16 +51,21 @@ def main():
     predictions = model.predict(df_normalized)
     # Probability associated with each class
     probabilities = model.predict_proba(df_normalized)
-
     # Get class labels in the correct order
     classes = model.classes_
-    # Classe con probabilità maggiore
-    predictions_proba = classes[np.argmax(probabilities, axis=1)]
+    
 
-    # Individua le differenze
+    """
+    #con modello SVM a volte succede che la predizione != classe più probabile (è una proprietà/limite di SVM a livello teorico, non è un bug del codice)
+    #atri modelli invece hanno probabilità e predizione che corrispondono sempre
+    #Il seguente codice individua le differenze
+
+    #Classe con probabilità maggiore
+    predictions_proba = classes[np.argmax(probabilities, axis=1)]
+    
     different_indices = np.where(predictions != predictions_proba)[0]
 
-    print("\n========== PREDICTION COMPARISON ==========")
+    print("\nPREDICTION COMPARISON")
 
     print(f"Total cycles: {len(predictions)}")
     print(f"Different predictions: {len(different_indices)}")
@@ -66,6 +77,8 @@ def main():
             f"\nProbability prediction: {predictions_proba[i]}"
             f"\nProbabilities: {probabilities[i]}"
         )
+    """
+    
     
     # Create output dataframe
     df_predictions = pd.DataFrame({
@@ -86,16 +99,14 @@ def main():
     df_predictions.to_csv(OUTPUT_FILE, index=False)
     print("\nInference completed!")
 
-
+    n_cycle=0
     for i, (_, row) in enumerate(df_predictions.iterrows()):
-
+        n_cycle=n_cycle+1
         cycle_id = row["cycle_id"]
         start_time = row["start_time"]
         end_time = row["end_time"]
         target = row["target"]
         confidence = row["confidence"]
-
-        batch_id = cycle_id / 2
 
         # Classificazione del livello di anomalia
         if target == 2:
@@ -131,7 +142,7 @@ def main():
                 f"(target={target}, confidence={confidence:.2%})"
             )
 
-        print(f"Il ciclo n_{batch_id:g} che inizia {start_time} e finisce {end_time} è un batch {stato} ")
+        print(f"Il ciclo n_{n_cycle} che inizia {start_time} e finisce {end_time} è un batch {stato} ")
 
 
     fine= time.perf_counter()

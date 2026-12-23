@@ -94,7 +94,7 @@ def run(input_file=None, output_file=None,flag=0):
             errors="ignore"
         )
 
-        # Remove memory columns
+        # Remove dispaly temp columns
         df = df.drop(
             columns=DISPLAY_TEMP_COL,
             errors="ignore"
