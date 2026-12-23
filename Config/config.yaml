@@ -6,6 +6,7 @@ paths:
   #files where each row represents a discharge cycle of the original dataset with its aggregated features
   training_aggregated_cycles: "./Data/Cleaned/cycles_aggregated.csv"
 
+  #all file path for inference
   inference_input_file: "./input_inference_from5to18_november.csv"
   inference_cleaned_file: "./inference_cleaned.csv"
   inference_aggregated_cycles: "./inference_aggregated_cycles.csv"
